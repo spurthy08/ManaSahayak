@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>MyDay AI | ManaSahayak</title>
+    <meta name="theme-color" content="#1d1145">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="myday.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="back">← Home</a>
+    <h2>✨ MyDay AI</h2>
+    <span>📅</span>
+</header>
+
+<nav class="side" aria-label="Sections"><a href="index.html">🏠 Home</a><a href="#schedule">📅 Schedule</a><a href="#taskList">✅ Tasks</a><a href="#calendarCard">🕘 History</a><a href="#toolsStatus">🚀 Tools</a></nav>
+<main>
+<aside id="calendarCard" aria-label="Calendar and diary history"><div class="tear"><b id="tearMonth"></b><span id="tearDay"></span></div><div class="cal-head"><button id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button id="calNext" aria-label="Next month">›</button><button id="calToday">Today</button></div><div id="calGrid"></div><p id="calDetail" aria-live="polite">Choose a date to read its saved plan.</p></aside>
+
+    <section class="welcome">
+        <p id="todayDate"></p>
+        <h1>Plan your day</h1>
+        <p>Speak your thoughts. Organize your life.</p>
+        <div id="weekStrip"></div>
+    </section>
+
+    <section class="stats">
+        <div class="stat purple">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="stat green">
+            <h2 id="completedTasks">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat orange">
+            <h2 id="pendingTasks">0</h2>
+            <p>Pending</p>
+        </div>
+    </section>
+
+    <section class="panel voice-panel">
+
+        <h2>What's your plan today?</h2>
+<select id="dayLanguage" aria-label="Plan language">
+    <option value="auto">✨ Auto Detect</option>
+    <option value="en-IN" selected>English</option>
+    <option value="te-IN">తెలుగు - Telugu</option>
+    <option value="hi-IN">हिन्दी - Hindi</option>
+    <option value="ta-IN">தமிழ் - Tamil</option>
+    <option value="kn-IN">ಕನ್ನಡ - Kannada</option>
+    <option value="ml-IN">മലയാളം - Malayalam</option>
+    <option value="mr-IN">मराठी - Marathi</option>
+    <option value="bn-IN">বাংলা - Bengali</option>
+    <option value="gu-IN">ગુજરાતી - Gujarati</option>
+    <option value="pa-IN">ਪੰਜਾਬੀ - Punjabi</option>
+    <option value="od-IN">ଓଡ଼ିଆ - Odia</option>
+</select>
+
+        <button id="dayMic" aria-label="Record your plans">🎙️</button>
+
+        <p id="recordStatus" aria-live="polite">Tap to record your thoughts</p>
+
+        <textarea id="dayInput" aria-label="Your plans"
+            placeholder="Today I need to study Python, complete my assignment, exercise and work on my hackathon..."
+        ></textarea>
+
+        <button id="generateButton" class="primary">
+            ✨ Generate My Day
+        </button>
+
+    </section>
+
+    <section class="panel">
+<div class="reschedule-panel">
+
+    <h2>🔄 Smart Rescheduling</h2>
+
+    <p>Plans changed? Let AI reorganize your day.</p>
+
+    <textarea id="rescheduleInput" aria-label="Changes to your day"
+        placeholder="My meeting got cancelled. Move Python practice to 5 PM..."
+    ></textarea>
+
+    <button id="rescheduleButton" class="primary">
+        ✨ Reschedule My Day
+    </button>
+
+    <p id="rescheduleStatus" aria-live="polite"></p>
+
+</div>
+        <h2>📅 Smart Schedule</h2>
+
+        <div id="schedule">
+            <p class="empty">
+                Your personalized schedule will appear here.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>✅ My Tasks</h2>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0% completed</p>
+
+        <div id="taskList">
+            <p class="empty">No tasks added yet.</p>
+        </div>
+
+    </section>
+
+    <section class="panel notes">
+
+        <h2>📝 Smart Notes & Diary</h2>
+
+        <div id="diaryNotes">
+            Your organized diary entry will appear here.
+        </div>
+
+    </section>
+
+    <section class="panel suggestion">
+
+        <h2>💡 AI Productivity Tip</h2>
+
+        <p id="aiTip">
+            Tell me about your day to get personalized suggestions.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>🔊 Listen to Your Day</h2>
+
+        <audio id="dayAudio" controls></audio>
+
+    </section>
+
+<!-- Final Productivity Tools -->
+
+<section class="panel final-tools">
+
+    <h2>🚀 MyDay Smart Tools</h2>
+    <p>Take control of your day.</p>
+
+    <div class="tools-grid">
+
+        <button class="tool-card tool-purple"
+            id="calendarExport">
+            <span>📅</span>
+            <h3>Calendar Export</h3>
+            <p>Save your daily schedule</p>
+        </button>
+
+        <button class="tool-card tool-orange"
+            id="enableReminders">
+            <span>🔔</span>
+            <h3>Reminders</h3>
+            <p>Never miss a task</p>
+        </button>
+
+        <button class="tool-card tool-green"
+            id="morningBriefing">
+            <span>🌅</span>
+            <h3>Morning Briefing</h3>
+            <p>Listen to your daily plan</p>
+        </button>
+
+        <button class="tool-card tool-pink"
+            id="eveningReflection">
+            <span>🌙</span>
+            <h3>Evening Reflection</h3>
+            <p>Review your achievements</p>
+        </button>
+
+        <button class="tool-card tool-blue"
+            id="voiceReschedule">
+            <span>🎙️</span>
+            <h3>Voice Reschedule</h3>
+            <p>Change plans by speaking</p>
+        </button>
+
+        <button class="tool-card tool-purple"
+            id="downloadDiary">
+            <span>📥</span>
+            <h3>Download Diary</h3>
+            <p>Keep your memories</p>
+        </button>
+
+    </div>
+
+    <p id="toolsStatus" aria-live="polite"></p>
+
+</section>
+
+<section class="panel">
+
+    <h2>➕ Add Your Own Task</h2>
+
+    <input id="manualTask" aria-label="New task"
+        class="smart-input"
+        placeholder="Enter a new task">
+
+    <input id="manualTime" aria-label="Task time"
+        class="smart-input"
+        type="time">
+
+    <select id="manualPriority" aria-label="Priority">
+        <option>High</option>
+        <option selected>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <button id="addTaskButton" class="primary">
+        Add Task
+    </button>
+
+    <button id="manageTasks" class="secondary">
+        ✏️ Edit or Delete Tasks
+    </button>
+
+    <div id="taskManager"></div>
+
+</section>
+
+<section class="panel">
+
+    <h2>📊 Weekly Productivity</h2>
+
+    <div id="weeklyChart"></div>
+
+    <p id="weeklySummary"></p>
+
+</section>
+
+<section class="panel reflection-panel">
+
+    <h2>🌙 Daily Reflection</h2>
+
+    <div id="reflectionResult">
+        Complete your day and review your progress.
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2>⚙️ Manage Your Day</h2>
+
+    <button id="resetDay" class="danger">
+        Reset Today's Plan
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    MyDay AI · Powered by Sarvam AI 🇮🇳
+</footer>
+
+<a class="fab" href="#manualTask" aria-label="Add a task">+</a>
+<script src="myday.js"></script>
+<script src="calendar.js"></script>
+
+</body>
+</html>

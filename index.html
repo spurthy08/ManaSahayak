@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManaSahayak | Many Languages. One Voice.</title>
+    <meta name="theme-color" content="#1d1145">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <header>
+        <div class="brand">
+            <div class="logo">✿</div>
+            <div>
+                <h2>ManaSahayak</h2>
+                <small>AI without language barriers</small>
+            </div>
+        </div>
+        <div class="status" id="status">✦ Ready</div>
+    </header>
+
+    <nav class="side" aria-label="Sections"><a href="index.html">Home</a><a href="myday.html">MyDay planner</a><a href="#chatBox">Chat</a></nav>
+<main>
+<a href="myday.html" class="myday-banner">
+    <div class="myday-icon">📅</div>
+
+    <div class="myday-info">
+        <h2>MyDay AI ✨</h2>
+        <p>Your personal voice diary and smart planner</p>
+        <small>Speak. Plan. Achieve.</small>
+    </div>
+
+    <span class="myday-arrow">➜</span>
+</a>
+        <section class="hero">
+            <p class="greeting">నమస్తే · नमस्ते · Hello</p>
+            <h1>Say it your way.<br>I’m listening.</h1>
+            <svg class="bot" viewBox="0 0 160 150" aria-hidden="true"><path d="M80 34V16" stroke="#ffc08f" stroke-width="5"/><circle cx="80" cy="13" r="9" fill="#ff9d5c"/><rect x="30" y="32" width="100" height="72" rx="30" fill="#f1edff"/><rect x="43" y="47" width="74" height="42" rx="18" fill="#201640"/><path d="M57 65q7-9 14 0M89 65q7-9 14 0M70 75q10 8 20 0" stroke="#7ff0df" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 108h60q-5 36-30 36t-30-36z" fill="#8d6bff"/></svg>
+            <p>Speak freely. Connect naturally. Explore endlessly.</p>
+        </section>
+
+       <div class="languages">
+    <select id="mainLanguage" aria-label="Response language">
+        <option value="auto">✨ Auto Detect</option>
+        <option value="en-IN" selected>English</option>
+        <option value="te-IN">తెలుగు - Telugu</option>
+        <option value="hi-IN">हिन्दी - Hindi</option>
+        <option value="ta-IN">தமிழ் - Tamil</option>
+        <option value="kn-IN">ಕನ್ನಡ - Kannada</option>
+        <option value="ml-IN">മലയാളം - Malayalam</option>
+        <option value="mr-IN">मराठी - Marathi</option>
+        <option value="bn-IN">বাংলা - Bengali</option>
+        <option value="gu-IN">ગુજરાતી - Gujarati</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ - Punjabi</option>
+        <option value="od-IN">ଓଡ଼ିଆ - Odia</option>
+    </select>
+</div>
+        <section class="voice-section">
+
+            <div class="mic-container">
+                <button id="micButton" aria-label="Record voice">
+                    🎙️
+                </button>
+            </div>
+
+            <h2 id="micText">Tap to speak</h2>
+            <p id="voiceStatus" aria-live="polite">I'm ready to listen</p>
+
+            <div class="waveform">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </section>
+
+        <h3 class="section-title">
+            ✨ What can I help you with?
+        </h3>
+
+        <section class="features">
+
+            <button class="feature purple"
+                data-prompt="Teach me something interesting">
+                <span>🎓</span>
+                <h3>Learn with AI</h3>
+                <p>Your personal tutor</p>
+            </button>
+
+            <button class="feature green"
+                data-prompt="Help me translate a sentence">
+                <span>🌐</span>
+                <h3>Translate</h3>
+                <p>Break language barriers</p>
+            </button>
+
+            <button class="feature orange"
+                data-prompt="Tell me an interesting fact">
+                <span>💡</span>
+                <h3>Ask Anything</h3>
+                <p>Explore your curiosity</p>
+            </button>
+
+            <button class="feature pink"
+                data-prompt="Tell me a short story">
+                <span>📚</span>
+                <h3>Story Time</h3>
+                <p>Stories in your language</p>
+            </button>
+
+        </section>
+
+        <section id="chatBox" class="chat-box">
+            <div class="message ai">
+                <strong>✨ ManaSahayak</strong>
+                <p>Namaste! I'm your AI companion.
+                What would you like to explore today?</p>
+            </div>
+        </section>
+
+        <div class="input-area">
+            <input type="text" id="userInput"
+                placeholder="Ask me anything..."
+                aria-label="Your question">
+            <button id="sendButton" aria-label="Send question">
+                ➤
+            </button>
+        </div>
+
+        <audio id="audioPlayer" controls hidden></audio>
+
+    </main>
+
+    <footer>
+        🇮🇳 Made for India · Powered by Sarvam AI
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
